@@ -1,8 +1,6 @@
 # Agent Next Pro
 
-> 全代码均由人工核验，放心食用
-
->感谢FuCube提供本项目API支持，希望他们在这条路上走得更好! URL:fucu.be
+> 整码已经过人工复查 放心使用
 
 Agent Next 的 Pro 版，给正常或者稍微好一点的电脑用。跟 Flash 完全是两套东西，代码不共用，数据也不共用，装在一起互不影响。
 
@@ -29,7 +27,11 @@ httpx 0.29.0
 markdown 3.11.4
 ```
 
-先双击 `setup-pro.bat`，它会建虚拟环境并 `pip install -r requirements.txt`。装的时候会开一个 cmd 窗口，静待佳音就行了
+本机已经装好了，直接双击 `run-pro.bat` 就能开。想连控制台一起开就双击 `run-pro-console.bat`，它会额外拉一个 `Agent Next Pro Console` 窗口跟日志。
+
+第一次打开会先弹 OOBE：选语言、选字号、检测 Python。缺依赖的话，OOBE 里点「安装 / 修复依赖」，它会调用 `_boot/setup_env.py` 建虚拟环境并装 `requirements.txt`，不用再找 `setup-pro.bat`。
+
+`run-pro.bat` 实际调用的是 `_boot/run.py`，入口脚本收在 `_boot/` 里，免得误删。
 
 命令行启动也行：
 
@@ -37,13 +39,15 @@ markdown 3.11.4
 .venv\Scripts\python.exe app.py
 ```
 
-第一次打开会建一个空的 `DeepSeek` 档案，去设置里填地址、Key、模型。设置里内置了 DeepSeek、OpenAI、Ollama、LM Studio 几个预设，点一下把地址和模型带进来，再改自己的
+第一次打开会建一个空的 `DeepSeek` 档案，去设置里填地址、Key、模型。设置里内置了 DeepSeek、OpenAI、Ollama、LM Studio 几个预设，点一下把地址和模型带进来，再改自己的。
 
 ## 和 Flash 不一样的地方
 
 多标签算是 Pro 最直接的区别。几个会话可以同时开着，切换标签的时候流式输出不会串，正在生成的那个标签自己继续跑。
 
-消息可以带附件。图片会转成 data URL 发给模型，文本文件直接塞进上下文，接口那边收到的是 multimodal 内容。图片大了请求体会跟着大，发之前自己压一下。
+消息可以带附件。图片会转成 base64 data URL 发给模型；Word、Excel、PowerPoint（`.docx`、`.xlsx`、`.pptx`）会把里面的文字抽出来再发，不把整个压缩包塞给模型；纯文本文件直接进上下文；其他二进制文件也按 base64 附上，文件大了请求体会跟着大，自己注意一下。
+
+图片大了请求体同样会跟着大，发之前自己压一下。
 
 搜索是跨会话的，正文和思考内容都搜，结果里带会话名。Pro 的搜索走的是 LIKE，因为实测中文两字词在 FTS 里召回太差；旧库里的 FTS 表启动时会清掉。
 
@@ -142,11 +146,10 @@ Pro 不会碰 Flash 的 `data/`。
 
 单开第二个实例会提示一句然后退出。
 
->我懒得修了
-
 ## 制作信息
 
 - 制作人：Exusiai
 - 使用 DeepSeek Harness
 - 花费 75.8CNY 制作
 - 严禁商用
+

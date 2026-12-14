@@ -11,13 +11,13 @@ goto no_python
 
 :have_python
 if not exist ".venv\Scripts\pythonw.exe" goto no_env
-start "" ".venv\Scripts\pythonw.exe" app.py
+start "" ".venv\Scripts\pythonw.exe" _boot\run.py
 exit /b 0
 
 :no_env
 echo.
 echo Pro dependencies are not installed yet.
-echo Run setup-pro.bat once, then double-click this file again.
+echo Run AgentNextOOBE.exe (or oobe\oobe.py) once, then double-click this file again.
 echo.
 pause
 exit /b 1
@@ -25,7 +25,7 @@ exit /b 1
 :no_python
 echo.
 echo Python was not found.
-echo Install Python 3.10 or newer from the official page, then run setup-pro.bat.
+echo Install Python 3.10 or newer from the official page, then run AgentNextOOBE.exe (or oobe\oobe.py).
 echo.
 start "" "https://www.python.org/downloads/windows/"
 echo Opening the Python download page...
