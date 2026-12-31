@@ -1,3 +1,13 @@
+# Agent Next Pro 运行时依赖（Python 3.10+）
+# PySide6-Essentials：Qt 界面（QtWidgets / QtGui / QtCore）
 PySide6-Essentials==6.12.0
+# httpx：访问各模型接口（流式 SSE 与非流式）
 httpx==0.29.0
+# markdown：把模型回复渲染成 HTML
 markdown==3.11.4
+
+# 说明：
+# - OOBE 向导只用标准库 tkinter。
+# - Word / Excel / PowerPoint 附件抽取与提示词导入只用标准库 zipfile + xml.etree，
+#   不需要 python-docx、openpyxl、python-pptx。
+# - 打包 exe 时额外需要 pyinstaller（仅开发者构建用，不在这里）。
