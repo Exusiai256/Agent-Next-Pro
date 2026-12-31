@@ -102,8 +102,8 @@ def _apply_oobe(db, data_dir: Path) -> None:
     _write_json(data_dir / "oobe.json", oobe)
 
 
-def _install_crash_log() -> None:
-    log_dir = DATA_DIR / "logs"
+def _install_crash_log(data_dir: Path | None = None) -> None:
+    log_dir = (data_dir or DATA_DIR) / "logs"
     log_dir.mkdir(parents=True, exist_ok=True)
     crash = log_dir / "crash.log"
 
@@ -129,13 +129,14 @@ def main() -> int:
     parser.add_argument("--console", action="store_true", help="启动时打开 Pro 控制台")
     args = parser.parse_args()
 
-    if not acquire("AgentNextPro"):
-        return 1
-    _install_crash_log()
-
     db_path = Path(args.db)
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    if _first_run(ROOT, DATA_DIR):
+    data_dir = db_path.parent
+    if not acquire("AgentNextPro"):
+        return 1
+    _install_crash_log(data_dir)
+
+    if _first_run(ROOT, data_dir):
         return 1
 
     db = Database(db_path)
@@ -143,7 +144,7 @@ def main() -> int:
     app.setApplicationName("Agent Next Pro")
     app.setOrganizationName("Agent Next")
 
-    _apply_oobe(db, DATA_DIR)
+    _apply_oobe(db, data_dir)
 
     from pro.i18n import set_language
 
