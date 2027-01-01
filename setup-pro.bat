@@ -2,18 +2,27 @@
 setlocal
 cd /d "%~dp0"
 
-
-where python >nul 2>nul
-if not errorlevel 1 goto have_python
+rem Prefer the Python launcher (py -3), then python on PATH.
+rem Remember which one actually exists; never hard-code "python".
+set "PY_CMD="
 where py >nul 2>nul
-if not errorlevel 1 goto have_python
-goto no_python
-
-:have_python
-if not exist ".venv\Scripts\python.exe" (
-    python -m venv .venv
-    if errorlevel 1 goto failed
+if not errorlevel 1 set "PY_CMD=py -3"
+if not defined PY_CMD (
+    where python >nul 2>nul
+    if not errorlevel 1 set "PY_CMD=python"
 )
+if not defined PY_CMD goto no_python
+
+if exist ".venv\Scripts\python.exe" goto install
+%PY_CMD% -m venv .venv
+if errorlevel 1 (
+    echo.
+    echo Failed to create the virtual environment with: %PY_CMD%
+    echo Make sure Python 3.10 or newer is installed and try again.
+    goto failed
+)
+
+:install
 ".venv\Scripts\python.exe" -m pip install --upgrade pip
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt
 if errorlevel 1 goto failed

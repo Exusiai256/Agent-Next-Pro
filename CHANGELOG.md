@@ -11,13 +11,13 @@
 - 仓库正式改为以 **AGPL-3.0** 发布完整源码：`app.py`、`pro/`、`_boot/`、`oobe/`、`tests/`、`requirements.txt`、`setup-pro.bat`、`run-pro.bat` 等全部在仓库里，和 exe 包是同一份代码。
 - 删除所有旧的禁止商业使用声明：AGPL-3.0 允许商用；修改后分发（含通过网络提供服务）需同样以 AGPL-3.0 公开源码。
 - 设置 → 关于 页同步移除旧的商业使用限制文案，改为显示「开源协议：AGPL-3.0」及一句人话说明；制作人那一块（连点 5 次的彩蛋入口）保持不变。
-- 新增 `LICENSE.txt`（AGPL-3.0 全文）；`README.md` 增加「开源协议」小节。
+- 新增 `LICENSE`（AGPL-3.0 全文，GitHub 会自动识别为许可证文件）；`README.md` 增加「开源协议」小节。
 
 ### 文档与依赖
 
 - `README.md` 重写「怎么开始」：源码版步骤改为先 `setup-pro.bat` 装依赖、再 `run-pro.bat` 启动（之前写成直接双击 `run-pro.bat`、靠向导装依赖，是错的）。
 - 新增「源码依赖」表：`PySide6-Essentials`、`httpx`、`markdown` 三个运行时依赖各自的用途；写明 OOBE 用标准库 `tkinter`，Word / Excel / PowerPoint 抽取只用标准库 `zipfile` + `xml.etree`，**不需要** `python-docx`、`openpyxl`、`python-pptx`；`pyinstaller` 只在构建 exe 时用。
-- 仓库根目录新增 `setup-pro.bat`：一键建 `.venv` 并安装 `requirements.txt`；没有 Python 或安装失败时会给出明确提示。
+- 仓库根目录新增 `setup-pro.bat`：一键建 `.venv` 并安装 `requirements.txt`；优先用 `py -3`（Windows 的 Python 启动器），没有再试 `python`，建虚拟环境时用的就是实际找到的那个，不再写死 `python`（系统只装了 `py` 启动器、没把 `python` 加进 PATH 时也能正常建环境）；没有 Python 或安装失败时会给出明确提示。
 - `build-exe/AgentNextPro-Windows/README-EXE.md`（随 exe 包分发）同步更新：开源协议、源码运行方式、自动允许的二次确认、管理员提权边界、彩蛋说明。
 - 新增本文件 `CHANGELOG.md`；GitHub Release 正文也改为列出本次变化。
 

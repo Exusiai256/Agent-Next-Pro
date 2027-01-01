@@ -426,22 +426,48 @@ class EasterEggTests(unittest.TestCase):
         )
 
     def test_license_files_and_docs_exist(self):
-        license_text = (ROOT / "LICENSE.txt").read_text(encoding="utf-8")
+        license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
         self.assertIn("GNU AFFERO GENERAL PUBLIC LICENSE", license_text)
         self.assertIn("Version 3", license_text)
+        self.assertFalse((ROOT / "LICENSE.txt").exists(), "许可证文件名统一为 LICENSE")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("AGPL-3.0", readme)
         self.assertIn("包括商用", readme)
-        self.assertIn("LICENSE.txt", readme)
+        self.assertIn("[LICENSE](LICENSE)", readme)
+        self.assertNotIn("LICENSE.txt", readme)
         self.assertTrue((ROOT / "CHANGELOG.md").exists())
         self.assertTrue((ROOT / "setup-pro.bat").exists())
         for doc in (ROOT / "README.md", ROOT / "CHANGELOG.md"):
             self.assertNotIn("严禁商用", doc.read_text(encoding="utf-8"))
+            self.assertNotIn("LICENSE.txt", doc.read_text(encoding="utf-8"))
         exe_readme = ROOT.parent / "build-exe" / "AgentNextPro-Windows" / "README-EXE.md"
         if exe_readme.exists():
             text = exe_readme.read_text(encoding="utf-8")
             self.assertIn("AGPL-3.0", text)
             self.assertNotIn("严禁商用", text)
+            self.assertNotIn("LICENSE.txt", text)
+
+    def test_setup_pro_bat_uses_the_python_it_found(self):
+        """setup-pro.bat 不能写死 python：先找 py -3，再找 python，建 venv 用找到的那个。"""
+        raw = (ROOT / "setup-pro.bat").read_bytes()
+        self.assertIn(b"\r\n", raw, "bat 应为 CRLF")
+        lines = [line.strip() for line in raw.decode("ascii").splitlines()]
+        # 把批处理逻辑拼成小写纯文本，按命令出现顺序检查
+        text = "\n".join(lines).lower()
+        self.assertIn("set \"py_cmd=\"", text)
+        idx_py = text.index("where py")
+        idx_python = text.index("where python")
+        idx_venv = text.index("%py_cmd% -m venv .venv")
+        self.assertLess(idx_py, idx_venv)
+        self.assertLess(idx_python, idx_venv)
+        # 创建虚拟环境必须用变量里记下的解释器，不能再出现写死的 "python -m venv"
+        self.assertNotIn("python -m venv .venv", text.replace("%py_cmd% -m venv .venv", ""))
+        self.assertIn('if not errorlevel 1 set "py_cmd=py -3"', text)
+        self.assertIn('if not errorlevel 1 set "py_cmd=python"', text)
+        # 先 py -3，再 python
+        self.assertLess(idx_py, text.index("set \"py_cmd=python\""))
+        for unwanted in ("pause", "goto failed"):
+            self.assertIn(unwanted, text)
 
 
 class AutoApproveConfirmTests(unittest.TestCase):

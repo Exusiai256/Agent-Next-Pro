@@ -13,7 +13,7 @@ Agent Next 的 Pro 版，给正常或者稍微好一点的电脑用。多标签�
 
 向导是 Pro 专用的：深色青绿配色、标题和欢迎语都是「Agent Next Pro」，只释放 Pro，不会出现 Flash 的入口，也不会去写 Flash 的数据目录。目录里已经有 `AgentNextPro` 时跳过、不覆盖，已有的 `data/` 不动。
 
-**用源码**：装 Python 3.10 以上，先双击 `setup-pro.bat`（它会建 `.venv` 并装上 `requirements.txt` 里的依赖），装好后双击 `run-pro.bat` 启动；想连控制台窗口一起看就双击 `run-pro-console.bat`。源码版也可以运行 `python oobe\oobe.py` 走一遍向导，但**不需要**先有 exe 包。`run-pro-admin.bat` 用来以管理员身份启动源码版。
+**用源码**：装 Python 3.10 以上，先双击 `setup-pro.bat`（它会建 `.venv` 并装上 `requirements.txt` 里的依赖；优先用 Windows 的 `py -3` 启动器，只装了 `py`、没把 `python` 加进 PATH 的电脑也能用），装好后双击 `run-pro.bat` 启动；想连控制台窗口一起看就双击 `run-pro-console.bat`。源码版也可以运行 `python oobe\oobe.py` 走一遍向导，但**不需要**先有 exe 包。`run-pro-admin.bat` 用来以管理员身份启动源码版。
 
 **源码依赖**（`requirements.txt`）：
 
@@ -187,7 +187,7 @@ data/
 
 ## 开源协议
 
-本项目以 **GNU Affero General Public License v3.0（AGPL-3.0）** 开源，全文见仓库根目录的 [LICENSE.txt](LICENSE.txt)。
+本项目以 **GNU Affero General Public License v3.0（AGPL-3.0）** 开源，全文见仓库根目录的 [LICENSE](LICENSE)。
 
 - 可以自由使用、修改、分发，**包括商用**，不再附加任何商业使用限制；
 - 如果修改后分发（包括通过网络提供服务），需要按 AGPL-3.0 同样公开对应源码；
